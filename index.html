@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的旅行地图手册 · 八站</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{--ink:#1b2a25;--sand:#f5f0e6;--paper:#fffdf8;--line:#d9d0bf;--gold:#b0803a;--teal:#2f6b5e;--rose:#a34a58;--gray:#6f6a60;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  header.bar{position:sticky;top:0;z-index:20;background:rgba(245,240,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .bar-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .brand{font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px;letter-spacing:.06em;}
+  nav.links{display:flex;gap:20px;flex-wrap:wrap;}
+  nav.links a{color:var(--gray);text-decoration:none;font-size:13px;letter-spacing:.04em;}
+  nav.links a:hover{color:var(--ink);}
+  .hero{padding:64px 0 40px;border-bottom:1px solid var(--line);}
+  .kicker{font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;}
+  h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(34px,6vw,62px);line-height:1.15;margin:0 0 18px;letter-spacing:.02em;}
+  .hero p{max-width:620px;color:#4a4640;font-size:15px;margin:0 0 30px;}
+  .meta{display:flex;flex-wrap:wrap;gap:36px;}
+  .meta div{display:flex;flex-direction:column;gap:2px;}
+  .meta b{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:700;line-height:1.2;}
+  .meta span{font-size:12px;color:var(--gray);letter-spacing:.14em;}
+  section{padding:56px 0;border-bottom:1px solid var(--line);}
+  h2{font-family:"Noto Serif SC",serif;font-weight:700;font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:.03em;}
+  .sub{color:var(--gray);font-size:14px;margin:0 0 28px;}
+  .mapbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;overflow:hidden;}
+  .mapbox svg{width:100%;height:auto;display:block;}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;padding:10px 6px 14px;border-top:1px dashed var(--line);margin-top:6px;}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle;}
+  .legend span{font-size:12px;color:var(--gray);letter-spacing:.08em;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:18px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px 18px;position:relative;transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(27,42,37,.08);}
+  .card .no{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold);letter-spacing:.2em;}
+  .card h3{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:700;margin:6px 0 2px;letter-spacing:.04em;}
+  .card .en{font-size:11px;color:#a09a8c;letter-spacing:.18em;text-transform:uppercase;}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.1em;padding:2px 9px;border-radius:99px;border:1px solid currentColor;margin-top:12px;}
+  .t-cn{color:var(--teal);}
+  .t-ne{color:#3f6ea8;}
+  .t-ov{color:var(--rose);}
+  .rows{margin:16px 0 0;border-top:1px dashed var(--line);}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(217,208,191,.7);}
+  .row:last-child{border-bottom:none;}
+  .row .k{font-size:12px;color:var(--gray);letter-spacing:.08em;white-space:nowrap;}
+  .row .v{font-size:13px;text-align:right;}
+  .note{margin:14px 0 0;font-size:13px;color:#4a4640;padding-left:12px;border-left:2px solid var(--gold);}
+  .route{display:grid;gap:16px;}
+  .leg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;}
+  .leg h4{margin:0 0 4px;font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.05em;}
+  .leg p{margin:0;font-size:13px;color:var(--gray);}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;}
+  .chain b{font-weight:500;font-size:14px;}
+  .chain em{font-style:normal;color:var(--line);}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+  .tip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .tip h4{margin:0 0 8px;font-size:13px;letter-spacing:.16em;color:var(--gold);font-weight:500;}
+  .tip ul{margin:0;padding-left:18px;font-size:13px;color:#4a4640;}
+  .tip li{margin-bottom:6px;}
+  footer{padding:36px 0 56px;font-size:12px;color:#9a948a;letter-spacing:.1em;text-align:center;}
+  @media (max-width:640px){nav.links{display:none;}.meta{gap:24px;}.hero{padding:44px 0 32px;}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">旅行地图手册</div>
+    <nav class="links">
+      <a href="#map">地图</a>
+      <a href="#stops">八站</a>
+      <a href="#route">路线</a>
+      <a href="#tips">贴士</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Travel Atlas / 2026</div>
+    <h1>从长春的雪<br>到瑞士的山</h1>
+    <p>八个站点，横跨东亚与欧洲。国内串成一条看得懂的线，东北留给冬天，海外留给长假。</p>
+    <div class="meta">
+      <div><b>8</b><span>目的地</span></div>
+      <div><b>3</b><span>行程区域</span></div>
+      <div><b>32</b><span>建议天数</span></div>
+      <div><b>2</b><span>洲</span></div>
+    </div>
+  </div>
+
+  <section id="map">
+    <h2>站点地图</h2>
+    <p class="sub">按经纬度手绘的路线示意，非精确比例。同色虚线为同一段行程。</p>
+
+    <div class="mapbox">
+      <svg viewBox="0 0 1000 420" role="img" aria-label="八站路线示意图">
+        <defs>
+          <pattern id="dotgrid" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="1.4" cy="1.4" r="1.4" fill="#ded5c4"/>
+          </pattern>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#b0803a"/>
+          </marker>
+        </defs>
+
+        <rect x="0" y="0" width="1000" height="420" fill="#fffdf8"/>
+        <rect x="0" y="0" width="1000" height="420" fill="url(#dotgrid)" opacity=".85"/>
+
+        <ellipse cx="880" cy="220" rx="135" ry="115" fill="#2f6b5e" opacity=".05"/>
+        <ellipse cx="105" cy="100" rx="120" ry="80" fill="#a34a58" opacity=".06"/>
+
+        <path d="M965,218 Q560,72 80,89" fill="none" stroke="#a34a58" stroke-width="1.6" stroke-dasharray="6 7" opacity=".75"/>
+        <path d="M80,89 Q99,105 115,110" fill="none" stroke="#a34a58" stroke-width="1.6" stroke-dasharray="6 7" opacity=".75"/>
+        <path d="M815,177 Q838,222 848,261" fill="none" stroke="#b0803a" stroke-width="1.8" stroke-dasharray="6 7" marker-end="url(#arrow)"/>
+        <path d="M848,261 Q846,268 840,271" fill="none" stroke="#b0803a" stroke-width="1.8"/>
+        <path d="M873,138 L881,137" fill="none" stroke="#3f6ea8" stroke-width="2"/>
+
+        <text x="560" y="66" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#a34a58" letter-spacing="2">长途跨洲 · 约 12 小时飞行</text>
+
+        <circle cx="80" cy="89" r="14" fill="#a34a58" opacity=".12"/>
+        <circle cx="80" cy="89" r="6.5" fill="#a34a58" stroke="#fffdf8" stroke-width="2"/>
+        <text x="98" y="82" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">巴黎</text>
+        <text x="98" y="99" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#8d877a" letter-spacing="1">PARIS</text>
+
+        <circle cx="115" cy="110" r="14" fill="#a34a58" opacity=".12"/>
+        <circle cx="115" cy="110" r="6.5" fill="#a34a58" stroke="#fffdf8" stroke-width="2"/>
+        <text x="133" y="115" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">瑞士</text>
+        <text x="133" y="132" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#8d877a" letter-spacing="1">SWITZERLAND</text>
+
+        <circle cx="873" cy="138" r="14" fill="#3f6ea8" opacity=".12"/>
+        <circle cx="873" cy="138" r="6.5" fill="#3f6ea8" stroke="#fffdf8" stroke-width="2"/>
+        <text x="859" y="126" text-anchor="end" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">长春</text>
+
+        <circle cx="881" cy="137" r="14" fill="#3f6ea8" opacity=".12"/>
+        <circle cx="881" cy="137" r="6.5" fill="#3f6ea8" stroke="#fffdf8" stroke-width="2"/>
+        <text x="893" y="142" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">吉林</text>
+
+        <circle cx="965" cy="218" r="14" fill="#a34a58" opacity=".12"/>
+        <circle cx="965" cy="218" r="6.5" fill="#a34a58" stroke="#fffdf8" stroke-width="2"/>
+        <text x="951" y="222" text-anchor="end" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">东京</text>
+
+        <circle cx="815" cy="177" r="16" fill="#b0803a" opacity=".14"/>
+        <circle cx="815" cy="177" r="7" fill="#b0803a" stroke="#fffdf8" stroke-width="2"/>
+        <text x="829" y="170" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">北京</text>
+        <text x="829" y="187" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#8d877a" letter-spacing="1">BEIJING</text>
+
+        <circle cx="848" cy="261" r="14" fill="#b0803a" opacity=".12"/>
+        <circle cx="848" cy="261" r="6.5" fill="#b0803a" stroke="#fffdf8" stroke-width="2"/>
+        <text x="862" y="258" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">上海</text>
+
+        <circle cx="840" cy="271" r="14" fill="#b0803a" opacity=".12"/>
+        <circle cx="840" cy="271" r="6.5" fill="#b0803a" stroke="#fffdf8" stroke-width="2"/>
+        <text x="826" y="290" text-anchor="end" font-family="Noto Serif SC, serif" font-size="15" font-weight="700" fill="#1b2a25">杭州</text>
+
+        <g transform="translate(46,368)">
+          <line x1="0" y1="24" x2="0" y2="-4" stroke="#b0803a" stroke-width="1.2"/>
+          <path d="M0,-10 L5,2 L0,-1 L-5,2 Z" fill="#b0803a"/>
+          <text x="10" y="4" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#8d877a" letter-spacing="1">N</text>
+        </g>
+        <text x="940" y="392" text-anchor="end" font-family="Noto Sans SC, sans-serif" font-size="10" fill="#8d877a" letter-spacing="2">示意图 · 非等比例</text>
+      </svg>
+
+      <div class="legend">
+        <span><i style="background:#b0803a"></i>国内线</span>
+        <span><i style="background:#3f6ea8"></i>东北线</span>
+        <span><i style="background:#a34a58"></i>跨洲线</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="stops">
+    <h2>八站手册</h2>
+    <p class="sub">每一站只留最必要的三项：待几天、什么时候去、先看什么。</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="no">01</div>
+        <h3>北京</h3>
+        <div class="en">Beijing · China</div>
+        <div class="tag t-cn">国内线 · 起点</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">4 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">4–5 月 / 9–10 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">故宫　长城　国博</span></div>
+        </div>
+        <p class="note">故宫和国博都要提前实名预约，行程先定这两项，其余按天填空。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">02</div>
+        <h3>上海</h3>
+        <div class="en">Shanghai · China</div>
+        <div class="tag t-cn">国内线</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">3 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">3–5 月 / 10–11 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">外滩　武康路　上博</span></div>
+        </div>
+        <p class="note">外滩看夜景放在到达当晚，白天沿武康路—安福路一路走，最省时间。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">03</div>
+        <h3>杭州</h3>
+        <div class="en">Hangzhou · China</div>
+        <div class="tag t-cn">国内线 · 终点</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">3 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">3–4 月 / 9–11 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">西湖　灵隐　龙井村</span></div>
+        </div>
+        <p class="note">西湖清晨六点前人最少，绕湖骑行一圈比走路划算得多。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">04</div>
+        <h3>长春</h3>
+        <div class="en">Changchun · China</div>
+        <div class="tag t-ne">东北线</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">3 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">7–8 月 / 12–2 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">伪满皇宫　长影　净月潭</span></div>
+        </div>
+        <p class="note">冬天来就奔冰雪，夏天来就奔净月潭骑车，两季的玩法完全是两个城市。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">05</div>
+        <h3>吉林</h3>
+        <div class="en">Jilin · China</div>
+        <div class="tag t-ne">东北线 · 雪季</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">3 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">12 月 – 次年 2 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">雾凇岛　松花湖　北大湖</span></div>
+        </div>
+        <p class="note">雾凇只在晴天清晨出现，前一晚看湿度与天气，别把它排在到达当天。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">06</div>
+        <h3>东京</h3>
+        <div class="en">Tokyo · Japan</div>
+        <div class="tag t-ov">跨洲线</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">5 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">3–4 月 / 11 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">浅草　涩谷　上野</span></div>
+        </div>
+        <p class="note">按地铁线分区走，一天只守一条线（山手线 / 银座线），换乘少一半。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">07</div>
+        <h3>巴黎</h3>
+        <div class="en">Paris · France</div>
+        <div class="tag t-ov">跨洲线</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">5 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">4–6 月 / 9–10 月</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">卢浮宫　塞纳河　蒙马特</span></div>
+        </div>
+        <p class="note">卢浮宫官网提前订时段票，从黎塞留馆进比金字塔口少排一小时。</p>
+      </div>
+
+      <div class="card">
+        <div class="no">08</div>
+        <h3>瑞士</h3>
+        <div class="en">Switzerland</div>
+        <div class="tag t-ov">跨洲线 · 收尾</div>
+        <div class="rows">
+          <div class="row"><span class="k">建议停留</span><span class="v">6 天</span></div>
+          <div class="row"><span class="k">最佳季节</span><span class="v">6–9 月（山地线）</span></div>
+          <div class="row"><span class="k">先看这些</span><span class="v">因特拉肯　少女峰　卢塞恩</span></div>
+        </div>
+        <p class="note">买 Swiss Travel Pass 再决定上不上少女峰，通票含大部分铁路和船，算一遍就回本。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="route">
+    <h2>三段走法</h2>
+    <p class="sub">不要一次走完八站。拆成三段，每段独立成立，任何时候都能单独出发。</p>
+
+    <div class="route">
+
+      <div class="leg">
+        <h4>第一段 · 国内线（10 天）</h4>
+        <p>高铁串联，全程不坐飞机。</p>
+        <div class="chain">
+          <b>北京</b><em>→</em><b>上海</b><em>→</em><b>杭州</b>
+        </div>
+      </div>
+
+      <div class="leg">
+        <h4>第二段 · 东北雪季（6 天）</h4>
+        <p>只在 12 月至次年 2 月成立，其余月份改成夏季避暑线。</p>
+        <div class="chain">
+          <b>长春</b><em>→</em><b>吉林（雾凇岛 / 北大湖）</b>
+        </div>
+      </div>
+
+      <div class="leg">
+        <h4>第三段 · 跨洲线（16 天）</h4>
+        <p>需要长假，先飞东京，再由东京直飞巴黎，最后火车进瑞士。</p>
+        <div class="chain">
+          <b>东京</b><em>→</em><b>巴黎</b><em>→</em><b>瑞士</b>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="tips">
+    <h2>行前清单</h2>
+    <p class="sub">八站涉及四个国家/地区，下面几件事最容易漏。</p>
+
+    <div class="tips">
+      <div class="tip">
+        <h4>证件</h4>
+        <ul>
+          <li>护照有效期留足 6 个月以上</li>
+          <li>申根签按停留主国申请（法国或瑞士）</li>
+          <li>日本签证单独办，别和申根混在同一次</li>
+        </ul>
+      </div>
+      <div class="tip">
+        <h4>预订</h4>
+        <ul>
+          <li>故宫、国博、卢浮宫都要提前约时段</li>
+          <li>瑞士山地铁路旺季座位紧，提前订</li>
+          <li>雾凇岛住宿在雪季要订到一月前</li>
+        </ul>
+      </div>
+      <div class="tip">
+        <h4>装备</h4>
+        <ul>
+          <li>东北段：羽绒 + 雪地靴 + 暖贴</li>
+          <li>瑞士段：登山鞋 + 防风外套</li>
+          <li>全段共用一个 20 寸箱，跨洲转机省事</li>
+        </ul>
+      </div>
+      <div class="tip">
+        <h4>预算感</h4>
+        <ul>
+          <li>国内段人均最低，5 千以内可控</li>
+          <li>日本 5 天约 8 千–1 万</li>
+          <li>欧洲段占大头，瑞士日均最贵</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>旅行地图手册 · 八站 · 2026 冬</footer>
+
+</div>
+</body>
+</html>
